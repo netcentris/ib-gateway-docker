@@ -8,8 +8,8 @@
 
 FROM ubuntu:22.04 as setup
 
-ENV IB_GATEWAY_VERSION=10.37.1m
-ENV IB_GATEWAY_RELEASE_CHANNEL=stable
+ENV IB_GATEWAY_VERSION=10.53.1b
+ENV IB_GATEWAY_RELEASE_CHANNEL=latest
 ENV IBC_VERSION=3.23.0
 
 # Prepare system
@@ -50,7 +50,7 @@ COPY ./scripts /root/scripts
 
 FROM ubuntu:22.04
 
-ENV IB_GATEWAY_VERSION=10.37.1m
+ENV IB_GATEWAY_VERSION=10.53.1b
 
 ENV TZ=America/Chicago
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
@@ -73,7 +73,7 @@ RUN apt-get install --no-install-recommends --yes \
 # Copy files
 COPY --from=setup /root/ .
 RUN chmod a+x /root/scripts/*.sh
-COPY --from=setup /usr/local/i4j_jres/ /usr/local/i4j_jres
+ENV JAVA_HOME=/root/Jts/ibgateway/${IB_GATEWAY_VERSION}/jre
 
 # IBC env vars
 ENV TWS_MAJOR_VRSN ${IB_GATEWAY_VERSION}

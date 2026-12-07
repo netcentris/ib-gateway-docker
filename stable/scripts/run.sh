@@ -33,10 +33,10 @@ if [[ -z "$TWS_PASSWORD" ]]; then
   TWS_PASSWORD=$(cat /run/secrets/iStrategy-IBKR-TWS_PASSWORD)
 fi
 
-echo "User: ${TWS_USERID}"
 # ###########################################################################
 
 /root/ibc/scripts/ibcstart.sh "${TWS_MAJOR_VRSN}" -g \
+     "--java-path=${JAVA_HOME}/bin" \
      "--tws-path=${TWS_PATH}" \
      "--ibc-path=${IBC_PATH}" "--ibc-ini=${IBC_INI}" \
      "--user=${TWS_USERID}" "--pw=${TWS_PASSWORD}" "--mode=${TRADING_MODE}" \
